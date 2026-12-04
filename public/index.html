@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taskboard | Full-stack demo</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <header><h1>Taskboard</h1><div id="who" hidden><span id="email"></span><button id="logout" class="link">Sign out</button></div></header>
+
+  <section id="auth">
+    <p class="intro">A small full-stack demo: sign up, add tasks, move them across the board. Each account only sees its own data.</p>
+    <form id="authform">
+      <h2 id="authtitle">Sign in</h2>
+      <input id="em" type="email" placeholder="Email" required autocomplete="email">
+      <input id="pw" type="password" placeholder="Password (8+ characters)" required minlength="8" autocomplete="current-password">
+      <button type="submit" id="authbtn">Sign in</button>
+      <p id="autherr" class="err" role="alert"></p>
+      <p class="swap"><span id="swaptxt">No account?</span> <button type="button" id="swap" class="link">Create one</button></p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <form id="addform"><input id="title" placeholder="New task, press Enter" maxlength="200" required><button>Add</button></form>
+    <p id="summary" class="summary"></p>
+    <div class="board">
+      <div class="col" data-s="todo"><h3>To do</h3><ul></ul></div>
+      <div class="col" data-s="doing"><h3>Doing</h3><ul></ul></div>
+      <div class="col" data-s="done"><h3>Done</h3><ul></ul></div>
+    </div>
+  </section>
+  <footer>Cloudflare Workers + Durable Object (SQLite). Passwords hashed with PBKDF2. Demo project.</footer>
+</main>
+<script src="app.js"></script></body></html>
